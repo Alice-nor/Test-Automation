@@ -1,25 +1,22 @@
-# SC4自動化測試
+# Test Automation 自動化測試
 
-此為以公版SC4針對頁面與功能做出的自動化腳本，  
-而由SC4延伸出其他案場、版本的客製化測試內容則不會顯示於此，  
-若案場有維護保養的自動化需求，會再另開資料夾存放該案場內容。  
+QA們可自由於此新增/上傳自動化測試內容
+可於專案內的 `readme` 檔案中詳述環境與工具等細節
 
-## 前台
+## 壓力測試
 
-### 必測項目自動化製作內容
+使用 `locust` 進行壓力測試，請先依下列指令安裝 `locust`：
 
-請詳看[測試案例(對內) SC4平台_公版測試案例-必測項目](https://docs.google.com/spreadsheets/d/1tHczHAEJNFRcRTH7Jh10eEmmRIZmA7aI/edit?gid=1369554339#gid=1369554339)
+`pip install locust` (已包含在 `requirements.txt` 內)
 
-### 現已完成項目
+### 啟動專案
 
-- [X] 1. 平台事件總覽P0項目  
-- [X] 2. 帳號管理P0項目  
-- [X] 3. 登入頁面P0項目  
-- [ ] 4. 平面圖控管理P0項目  
-- [ ] 5. 能源分析設定P0項目  
-- [ ] 6. 前台頁面P0項目  
+壓力測試依據功能需求分類，相關檔案請參照 `/stress_test` 資料夾
 
-### 待優化項目
+依據測試需求，開啟終端機輸入：
 
-- [X] 1. 共用BaseTest內容整理  
-- [X] 2. 跳窗的錯誤訊息捕捉
+`locust -f tests/stress_test/test_login.py -H https://url.to.testsite`
+
+於瀏覽器開啟 `http://localhost:8089`，輸入使用者數量與間隔時間後即可開始測試
+
+或直接使用參數列輸入直接開始測試
